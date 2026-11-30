@@ -1,0 +1,7 @@
+replicaCount: 2
+image:
+  repository: k8s-ops-app
+  tag: v1
+service:
+  port: 80
+  targetPort: 5000
