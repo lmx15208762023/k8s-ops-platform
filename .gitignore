@@ -1,0 +1,4 @@
+minikube-linux-amd64
+*.tar
+nohup.out
+__pycache__/
