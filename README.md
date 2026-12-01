@@ -173,21 +173,6 @@ curl http://<节点IP>:<NodePort>   # 输出新版本号
 
 ---
 
-## 💡 面试官可能会问
-
-**Q：为什么选 k3s 而不是 minikube？**
-A：minikube 国内需额外下载 kicbase 大镜像和 K8s 二进制（部分源已 404），而 k3s 单文件安装、自带 kubectl、有国内镜像，2 核 3G 环境也能跑。K8s 核心概念完全一致。
-
-**Q：为什么监控不用 kube-prometheus-stack？**
-A：它要拉十几个镜像（多在 quay.io，国内拉不动）且吃 1.5-2G 内存，超出本机资源配置。改用独立的 Prometheus + Grafana 轻量部署，核心能力相同。
-
-**Q：镜像为什么不直接推 Docker Hub？**
-A：国内访问 Docker Hub 不稳定，改用与 GitHub Actions 原生集成的 GHCR，无需额外配置密钥（用 `GITHUB_TOKEN` 即可），且拉取更稳定。
-
-**Q：pod 异常时服务会不会中断？**
-A：Deployment 管理多副本，K8s 会检测并自动重建异常 Pod，Service 通过标签选择器自动把流量切到健康实例，验证过删除 Pod 后服务持续可用。
-
----
 
 ## 📌 备注
 
